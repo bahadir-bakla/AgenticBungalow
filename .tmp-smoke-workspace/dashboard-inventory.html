@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZeroClaw Excel Envanteri</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2e;
+      --line: #2f3b64;
+      --text: #eef3ff;
+      --muted: #a0aed6;
+      --accent: #16b8ff;
+      --font-main: "Space Grotesk", "Avenir Next", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, rgba(22,184,255,0.15), transparent 45%), #0a0f1f;
+      color: var(--text);
+      font-family: var(--font-main);
+      min-height: 100vh;
+      padding: 18px;
+    }
+    .card {
+      max-width: 1200px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(18,26,46,0.95);
+      padding: 14px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    input {
+      min-width: 260px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0b1326;
+      color: var(--text);
+      padding: 8px 10px;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), #4f8cff);
+      color: #031328;
+      font-weight: 700;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    button.secondary { background: linear-gradient(90deg, #2a395f, #3c4f82); color: #dce5ff; }
+    .status { margin-top: 8px; color: var(--muted); font-size: 13px; }
+    .table-wrap { margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 12px; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid rgba(47,59,100,0.5); text-align: left; }
+    th { background: rgba(12,18,34,0.95); color: #c5d5ff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 style="margin:0; font-size:24px;">Excel Envanter Gorunumu</h1>
+    <p style="margin:6px 0 0; color:#9ea9cc;">Ana panelden bagimsiz envanter sayfasi.</p>
+    <div class="row">
+      <input id="tokenInput" placeholder="Bearer token" />
+      <input id="pathInput" value="business/bungalow_inventory.csv" />
+      <button id="loadBtn">Yukle</button>
+      <button class="secondary" id="backBtn">Operasyon Paneline Don</button>
+    </div>
+    <div id="status" class="status">Token girip Yukle butonuna bas.</div>
+    <div class="table-wrap"><table id="inventoryTable"></table></div>
+  </div>
+  <script>
+    const tokenKey = "zeroclaw_dashboard_token";
+    const tokenInput = document.getElementById("tokenInput");
+    const pathInput = document.getElementById("pathInput");
+    const statusEl = document.getElementById("status");
+    const table = document.getElementById("inventoryTable");
+
+    tokenInput.value = localStorage.getItem(tokenKey) || "";
+
+    function setStatus(text) {
+      statusEl.textContent = text;
+    }
+
+    function renderTable(headers, rows) {
+      if (!rows || rows.length === 0) {
+        table.innerHTML = `<tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr><tr><td colspan="${headers.length || 1}">Kayit yok</td></tr>`;
+        return;
+      }
+      const head = `<tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr>`;
+      const body = rows.map((row) => `<tr>${headers.map((h) => `<td>${row[h] ?? ""}</td>`).join("")}</tr>`).join("");
+      table.innerHTML = head + body;
+    }
+
+    async function loadInventory() {
+      const token = tokenInput.value.trim();
+      if (!token) return setStatus("Token gerekli.");
+      localStorage.setItem(tokenKey, token);
+      const path = encodeURIComponent(pathInput.value.trim() || "business/bungalow_inventory.csv");
+      setStatus("Excel endpoint verisi yukleniyor...");
+      const res = await fetch(`/ops/inventory/excel?path=${path}&limit=300`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const body = await res.json();
+      if (!res.ok) {
+        setStatus(body.error || "Yukleme basarisiz");
+        return;
+      }
+      const inv = body.inventory || { headers: [], rows: [] };
+      renderTable(inv.headers || [], inv.rows || []);
+      setStatus(`Toplam ${inv.row_count || 0} satir yuklendi.`);
+    }
+
+    document.getElementById("loadBtn").addEventListener("click", loadInventory);
+    document.getElementById("backBtn").addEventListener("click", () => { window.location.href = "/dashboard"; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "event_id": "063c88ad-093d-495e-ae56-c8125c44b9e6",
+  "recorded_at": "2026-03-13T15:40:56.465195Z",
+  "occurred_at": "2026-03-13T15:40:56.465195Z",
+  "business": {
+    "id": null,
+    "slug": null,
+    "name": null
+  },
+  "event_type": "inbox_guard_applied",
+  "customer_id": "test_user_spam",
+  "session_id": null,
+  "source": "web",
+  "medium": "inbound",
+  "campaign": null,
+  "value": null,
+  "currency": null,
+  "metadata": {
+    "action": "blocked",
+    "message_id": "699e9693-7854-4acd-a1a2-729b2109eb57",
+    "reason": "spam_detected"
+  }
+}

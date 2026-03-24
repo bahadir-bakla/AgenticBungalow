@@ -1,0 +1,44 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running `target/debug/zeroclaw gateway --host 127.0.0.1 --port 3800`
+[2m2026-03-13T15:51:43.701099Z[0m [33m WARN[0m [2mzeroclaw::config::schema[0m[2m:[0m Config file "/Users/bahadirselimbakla/Desktop/agent-team/zeroclaw-private/.tmp-smoke-workspace/config.toml" is world-readable (mode 644). Consider restricting with: chmod 600 "/Users/bahadirselimbakla/Desktop/agent-team/zeroclaw-private/.tmp-smoke-workspace/config.toml"
+[2m2026-03-13T15:51:43.705176Z[0m [32m INFO[0m [2mzeroclaw[0m[2m:[0m 🚀 Starting ZeroClaw Gateway on 127.0.0.1:3800
+[2m2026-03-13T15:51:44.157935Z[0m [33m WARN[0m [2mzeroclaw::skills[0m[2m:[0m failed to pull open-skills updates: fatal: Not possible to fast-forward, aborting.
+
+[2m2026-03-13T15:51:44.157972Z[0m [33m WARN[0m [2mzeroclaw::skills[0m[2m:[0m open-skills update failed; using local copy from /Users/bahadirselimbakla/open-skills
+🦀 ZeroClaw Gateway listening on http://127.0.0.1:3800
+  POST /pair      — pair a new client (X-Pairing-Code header)
+  POST /webhook   — {"message": "your prompt"}
+  POST /instagram — {"message": "dm text", "sender": "user_id"}
+  GET  /dashboard — lightweight inbox operations dashboard
+  GET  /dashboard/inventory — standalone Excel inventory dashboard
+  POST /business/staff-ops        — persist staff ops snapshot
+  POST /business/analytics/events — persist analytics event
+  GET  /ops/staff-ops/report      — summarize ops snapshots
+  GET  /ops/staff-ops/summary     — compact ops dashboard summary
+  GET  /ops/inbox/summary         — inbound inbox SLA and template summary
+  GET  /ops/inbox/events          — recent inbox event feed
+  GET  /ops/inbox/conversations   — conversation-level inbox view
+  GET  /ops/inbox/timeline        — full timeline for a conversation thread
+  GET  /ops/customers/search      — search customers by name/surname/phone
+  GET  /ops/bookings/summary      — reservation conversion and volume cards
+  GET  /ops/inventory/rows        — inventory rows from Excel CSV
+  GET  /ops/inventory/excel       — dedicated Excel inventory view endpoint
+  GET  /ops/staff-ops/export.csv  — export ops snapshots as CSV
+  GET  /admin/analytics/report    — summarize analytics events
+  GET  /admin/analytics/summary   — compact analytics dashboard summary
+  GET  /admin/analytics/export.csv — export analytics events as CSV
+  POST /exports/sign — create short-lived signed CSV links
+  POST /exports/schedules         — create export schedule contract
+  GET  /exports/schedules         — list export schedules
+  PATCH /exports/schedules/:id    — update/enable/disable schedule
+  DELETE /exports/schedules/:id   — delete schedule
+  POST /exports/schedules/:id/run — execute schedule now
+  GET  /exports/schedules/:id/runs — list schedule run history
+  GET  /exports/schedules/:id/runs/:run_id/download.csv — download run CSV
+  GET  /exports/audit — export schedule audit log
+  GET  /exports/dashboard — export dashboard cards
+  GET  /exports/telemetry/summary — export run health snapshot
+  GET  /health    — health check
+  ⚠️  Pairing: DISABLED (all requests accepted)
+  Press Ctrl+C to stop.
+

@@ -1,0 +1,30 @@
+{
+  "event_id": "7b0cff37-0a5e-4eff-93ee-38911390c72f",
+  "recorded_at": "2026-03-13T15:30:17.270470Z",
+  "occurred_at": "2026-03-13T15:30:17.270470Z",
+  "business": {
+    "id": null,
+    "slug": null,
+    "name": null
+  },
+  "event_type": "inbox_message_received",
+  "customer_id": "test_user_1",
+  "session_id": null,
+  "source": "web",
+  "medium": "inbound",
+  "campaign": null,
+  "value": null,
+  "currency": null,
+  "metadata": {
+    "confidence": 0.75,
+    "high_intent": false,
+    "intent": "reservation_inquiry",
+    "message_id": "6cb4b307-17ab-477b-b540-49ee00967139",
+    "priority": "normal",
+    "sla_target_minutes": 5,
+    "tags": [
+      "reservation_inquiry",
+      "has_guests"
+    ]
+  }
+}

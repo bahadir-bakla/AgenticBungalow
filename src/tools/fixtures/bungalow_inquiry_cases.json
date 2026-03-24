@@ -1,0 +1,46 @@
+[
+  {
+    "name": "full_dates_and_guests_dot_format",
+    "message": "10.03.2026 giris 12.03.2026 cikis 2 kisi",
+    "today": "2026-03-01",
+    "expected": {
+      "check_in": "2026-03-10",
+      "check_out": "2026-03-12",
+      "guests": 2,
+      "missing_fields": []
+    }
+  },
+  {
+    "name": "iso_dates_with_guest_keyword",
+    "message": "2026-07-01 checkin 2026-07-04 checkout 4 guest",
+    "today": "2026-03-01",
+    "expected": {
+      "check_in": "2026-07-01",
+      "check_out": "2026-07-04",
+      "guests": 4,
+      "missing_fields": []
+    }
+  },
+  {
+    "name": "only_guests_missing_dates",
+    "message": "3 kisi gelecegiz, fiyat ne kadar",
+    "today": "2026-03-01",
+    "expected": {
+      "check_in": null,
+      "check_out": null,
+      "guests": 3,
+      "missing_fields": ["check_in", "check_out"]
+    }
+  },
+  {
+    "name": "single_date_requires_follow_up",
+    "message": "15.08.2026 icin musaitlik var mi 2 kisi",
+    "today": "2026-03-01",
+    "expected": {
+      "check_in": "2026-08-15",
+      "check_out": null,
+      "guests": 2,
+      "missing_fields": ["check_out"]
+    }
+  }
+]

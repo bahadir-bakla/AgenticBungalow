@@ -1,0 +1,29 @@
+{
+  "event_id": "0b72dab7-a760-474d-ae29-480ebbf5ecf2",
+  "recorded_at": "2026-03-13T15:56:45.680978Z",
+  "occurred_at": "2026-03-13T15:56:45.680978Z",
+  "business": {
+    "id": null,
+    "slug": null,
+    "name": null
+  },
+  "event_type": "inbox_message_received",
+  "customer_id": "live_test_user",
+  "session_id": null,
+  "source": "web",
+  "medium": "inbound",
+  "campaign": null,
+  "value": null,
+  "currency": null,
+  "metadata": {
+    "confidence": 0.6499999761581421,
+    "high_intent": false,
+    "intent": "general_question",
+    "message_id": "b52af02b-98ce-445a-a14c-e270e367b0b4",
+    "priority": "low",
+    "sla_target_minutes": 10,
+    "tags": [
+      "general_question"
+    ]
+  }
+}

@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZeroClaw Bungalov Operasyon Paneli</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121936;
+      --surface: #121a2e;
+      --surface-2: #1a2542;
+      --line: #2f3b64;
+      --text: #eef3ff;
+      --muted: #9ea9cc;
+      --accent: #16b8ff;
+      --accent-2: #22d3a6;
+      --danger: #ff5f7a;
+      --warning: #f3b44f;
+      --font-main: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "Menlo", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(34,211,166,0.1), transparent 35%),
+        radial-gradient(circle at 85% 5%, rgba(22,184,255,0.12), transparent 32%),
+        linear-gradient(180deg, #090f1e 0%, #0d1429 100%);
+      color: var(--text);
+      font-family: var(--font-main);
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 22px 16px 30px;
+    }
+    .hero {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(26,37,66,0.95), rgba(16,24,46,0.95));
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+    }
+    .layout {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 1120px) { .layout { grid-template-columns: 1fr; } }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(18,26,46,0.9), rgba(12,18,34,0.95));
+      padding: 14px;
+      box-shadow: 0 12px 22px rgba(0,0,0,0.25);
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: 0.2px;
+    }
+    .sub { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+    .stack { display: grid; gap: 12px; }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(8,13,27,0.85);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 10px;
+      outline: none;
+    }
+    input:focus {
+      border-color: rgba(22,184,255,0.8);
+      box-shadow: 0 0 0 2px rgba(22,184,255,0.2);
+    }
+    .field-grid { display: grid; gap: 8px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    button {
+      border: 0;
+      background: linear-gradient(90deg, var(--accent), #4f8cff);
+      color: #061226;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.1px;
+    }
+    button.secondary {
+      background: linear-gradient(90deg, #2a395f, #3c4f82);
+      color: #dce5ff;
+    }
+    .status {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 16px;
+    }
+    .status.error { color: var(--danger); }
+    .status.good { color: var(--accent-2); }
+    .main-stack { display: grid; gap: 12px; }
+    .kpi-grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    @media (max-width: 1360px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: linear-gradient(180deg, rgba(19,30,54,0.9), rgba(14,22,40,0.96));
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(22,184,255,0.08);
+    }
+    .kpi h3 { margin: 0; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi p {
+      margin: 6px 0 0;
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .split { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 1180px) { .split { grid-template-columns: 1fr; } }
+    .table-wrap {
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: auto;
+      max-height: 420px;
+      background: rgba(7,12,24,0.55);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 640px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid rgba(47,59,100,0.55); text-align: left; }
+    th {
+      position: sticky;
+      top: 0;
+      background: rgba(16,25,46,0.96);
+      color: #b6c4ea;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      z-index: 1;
+    }
+    tr:hover td { background: rgba(22,184,255,0.08); }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      color: #c4d2f5;
+      line-height: 1.4;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      border-radius: 999px;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      color: #bfd1ff;
+      background: rgba(79,140,255,0.15);
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .menu-grid { display: grid; gap: 8px; }
+    .menu-btn {
+      border: 1px solid var(--line);
+      background: rgba(12,20,40,0.95);
+      color: #dce7ff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .menu-btn:hover { border-color: #4f8cff; background: rgba(24,36,66,0.95); }
+    .timeline-bubbles {
+      margin-top: 10px;
+      display: grid;
+      gap: 10px;
+      max-height: 360px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+    .bubble {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      max-width: 86%;
+      background: rgba(15,23,44,0.9);
+    }
+    .bubble.user {
+      margin-right: auto;
+      border-left: 3px solid #4f8cff;
+    }
+    .bubble.bot {
+      margin-left: auto;
+      border-left: 3px solid #22d3a6;
+      background: rgba(16,38,34,0.45);
+    }
+    .bubble.system {
+      margin: 0 auto;
+      max-width: 70%;
+      border-left: 3px solid #f3b44f;
+      background: rgba(44,34,18,0.5);
+    }
+    .bubble .meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bubble .body {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #dbe7ff;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+    .sev {
+      display: inline-block;
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .sev.high { background: rgba(255,95,122,0.2); border: 1px solid rgba(255,95,122,0.5); color: #ffd6df; }
+    .sev.medium { background: rgba(243,180,79,0.2); border: 1px solid rgba(243,180,79,0.5); color: #fff2d1; }
+    .sev.low { background: rgba(79,140,255,0.2); border: 1px solid rgba(79,140,255,0.5); color: #d7e6ff; }
+    #bookingSparkline { width: 100%; height: 62px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="brand">
+        <h1>ZeroClaw Bungalov Operasyon Paneli</h1>
+        <p>Sohbetler, olaylar, rezervasyon performansi ve envanter tek ekranda.</p>
+      </div>
+      <div class="badge-row">
+        <span class="badge">WhatsApp + Instagram</span>
+        <span class="badge">Koruma + Triyaj Aktif</span>
+        <span class="badge">7/24 Telemetri</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="stack">
+        <section class="card">
+          <h2>Hizli Gecis</h2>
+          <p class="sub">Sol menuden ilgili bolume aninda git.</p>
+          <div class="menu-grid">
+            <button class="menu-btn" id="goKpiBtn">KPI Ozeti</button>
+            <button class="menu-btn" id="goConversationsBtn">Sohbetler</button>
+            <button class="menu-btn" id="goEventsBtn">Olay Akisi</button>
+            <button class="menu-btn" id="goTimelineBtn">Canli Sohbet Akisi</button>
+            <button class="menu-btn" id="goBookingsBtn">Rezervasyonlar</button>
+            <button class="menu-btn" id="openInventoryPageBtn">Excel Sayfasini Ac</button>
+            <button class="menu-btn" id="refreshExcelBtn">Excel Endpoint'ten Yenile</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Erisim</h2>
+          <p class="sub">Bir kez esles, token kaydet, tum kutulari yenile.</p>
+          <div class="field-grid">
+            <div><label for="pairCode">Eslesme kodu</label><input id="pairCode" placeholder="Tek kullanimlik kod" /></div>
+            <div><label for="tokenInput">Bearer token</label><input id="tokenInput" placeholder="Bearer token" /></div>
+            <div><label for="inventoryPath">Excel/CSV yolu</label><input id="inventoryPath" value="business/bungalow_inventory.csv" /></div>
+          </div>
+          <div class="btn-row">
+            <button id="pairBtn">Esles</button>
+            <button id="saveTokenBtn" class="secondary">Kaydet</button>
+            <button id="refreshBtn">Tumunu Yenile</button>
+            <button id="clearBtn" class="secondary">Temizle</button>
+          </div>
+          <div id="status" class="status">Token bekleniyor.</div>
+        </section>
+
+        <section class="card">
+          <h2>Filtreler</h2>
+          <p class="sub">Tum kutular ayni filtre setiyle calisir.</p>
+          <div class="field-grid">
+            <div><label for="filterChannel">Kanal</label><input id="filterChannel" placeholder="whatsapp / instagram / webhook" /></div>
+            <div><label for="filterIntent">Niyet (intent)</label><input id="filterIntent" placeholder="reservation_inquiry" /></div>
+            <div><label for="filterPriority">Oncelik</label><input id="filterPriority" placeholder="high / normal / low" /></div>
+            <div><label for="filterCustomer">Musteri ID</label><input id="filterCustomer" placeholder="zeroclaw_user" /></div>
+            <div><label for="filterStartAt">Baslangic (RFC3339)</label><input id="filterStartAt" placeholder="2026-03-10T00:00:00Z" /></div>
+            <div><label for="filterEndAt">Bitis (RFC3339)</label><input id="filterEndAt" placeholder="2026-03-11T00:00:00Z" /></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>En Cok Gelen Niyetler</h2>
+          <p class="sub">Secili aralikta en yogun talep tipleri.</p>
+          <div id="topIntents" class="mono">-</div>
+        </section>
+      </aside>
+
+      <main class="main-stack">
+        <section class="card" id="kpiSection">
+          <h2>Gelen Kutu KPI</h2>
+          <p class="sub">Anlik cevap kalitesi ve yuk durumu.</p>
+          <div class="kpi-grid">
+            <div class="kpi"><h3>Mesaj</h3><p id="kpiMessages">-</p></div>
+            <div class="kpi"><h3>Cevaplanan</h3><p id="kpiReplied">-</p></div>
+            <div class="kpi"><h3>Bekleyen</h3><p id="kpiUnanswered">-</p></div>
+            <div class="kpi"><h3>Hata</h3><p id="kpiErrors">-</p></div>
+            <div class="kpi"><h3>Yuksek Oncelik</h3><p id="kpiHigh">-</p></div>
+            <div class="kpi"><h3>Ort. Cevap</h3><p id="kpiAvg">-</p></div>
+            <div class="kpi"><h3>SLA Icinde</h3><p id="kpiSla">-</p></div>
+            <div class="kpi"><h3>Son Olay</h3><p id="kpiLast">-</p></div>
+          </div>
+        </section>
+
+        <section class="split">
+          <article class="card" id="conversationsSection">
+            <h2>Sohbetler</h2>
+            <p class="sub">Bir satira tikla, sohbet akisini ac.</p>
+            <div class="table-wrap"><table id="conversationsTable"></table></div>
+          </article>
+          <article class="card" id="eventsSection">
+            <h2>Olay Akisi</h2>
+            <p class="sub">Kritik olaylar renkli rozetlerle.</p>
+            <div class="table-wrap"><table id="eventsTable"></table></div>
+          </article>
+        </section>
+
+        <section class="card" id="timelineSection">
+          <h2>Canli Sohbet Akisi</h2>
+          <p id="timelineMeta" class="sub">Henuz sohbet secilmedi.</p>
+          <div id="timelineBubbles" class="timeline-bubbles"></div>
+          <div class="table-wrap"><table id="timelineTable"></table></div>
+        </section>
+
+        <section class="split">
+          <article class="card" id="bookingsSection">
+            <h2>Rezervasyon Ozeti</h2>
+            <p class="sub">Talep -> onay donusum performansi.</p>
+            <div class="kpi-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+              <div class="kpi"><h3>Talep</h3><p id="bookLead">-</p></div>
+              <div class="kpi"><h3>Onay</h3><p id="bookConfirmed">-</p></div>
+              <div class="kpi"><h3>Donusum</h3><p id="bookConversion">-</p></div>
+            </div>
+            <svg id="bookingSparkline" viewBox="0 0 320 62" preserveAspectRatio="none"></svg>
+            <div class="card" style="margin-top:10px; background:rgba(8,14,28,0.7);">
+              <h2 style="font-size:15px;">Yaklasan Konaklama Araliklari</h2>
+              <div id="bookingWindows" class="mono">-</div>
+            </div>
+          </article>
+          <article class="card" id="inventorySection">
+            <h2>Excel Envanteri</h2>
+            <p class="sub">`/ops/inventory/excel` endpointinden gelen satirlar.</p>
+            <div class="table-wrap"><table id="inventoryTable"></table></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const tokenKey = "zeroclaw_dashboard_token";
+    const statusEl = document.getElementById("status");
+    const tokenInput = document.getElementById("tokenInput");
+    const pairCodeInput = document.getElementById("pairCode");
+    const inventoryPathInput = document.getElementById("inventoryPath");
+    const filterChannelInput = document.getElementById("filterChannel");
+    const filterIntentInput = document.getElementById("filterIntent");
+    const filterPriorityInput = document.getElementById("filterPriority");
+    const filterCustomerInput = document.getElementById("filterCustomer");
+    const filterStartAtInput = document.getElementById("filterStartAt");
+    const filterEndAtInput = document.getElementById("filterEndAt");
+    const timelineMetaEl = document.getElementById("timelineMeta");
+    const timelineBubblesEl = document.getElementById("timelineBubbles");
+    let lastConversations = [];
+
+    function setStatus(text, isError = false) {
+      statusEl.textContent = text;
+      statusEl.classList.toggle("error", isError);
+      statusEl.classList.toggle("good", !isError);
+    }
+
+    function getToken() {
+      return tokenInput.value.trim() || localStorage.getItem(tokenKey) || "";
+    }
+
+    function saveTokenValue(token) {
+      localStorage.setItem(tokenKey, token);
+      tokenInput.value = token;
+    }
+
+    function loadToken() {
+      const token = localStorage.getItem(tokenKey) || "";
+      if (token) {
+        tokenInput.value = token;
+        setStatus("Token yuklendi. Tumunu Yenile ile paneli senkronla.");
+      }
+    }
+
+    async function apiGet(url) {
+      const token = getToken();
+      if (!token) throw new Error("Once token gir.");
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.error || `Istek basarisiz: ${url}`);
+      return body;
+    }
+
+    async function pairToken() {
+      const code = pairCodeInput.value.trim();
+      if (!code) return setStatus("Eslesme kodu gerekli.", true);
+      setStatus("Eslesme yapiliyor...");
+      const res = await fetch("/pair", { method: "POST", headers: { "X-Pairing-Code": code } });
+      const body = await res.json();
+      if (!res.ok || !body.token) return setStatus(body.error || "Eslesme basarisiz.", true);
+      saveTokenValue(body.token);
+      setStatus("Eslesme basarili.");
+    }
+
+    function saveToken() {
+      const token = tokenInput.value.trim();
+      if (!token) return setStatus("Token bos olamaz.", true);
+      saveTokenValue(token);
+      setStatus("Token kaydedildi.");
+    }
+
+    function clearToken() {
+      localStorage.removeItem(tokenKey);
+      tokenInput.value = "";
+      setStatus("Token temizlendi.");
+    }
+
+    function setKpi(id, value) {
+      document.getElementById(id).textContent = value;
+    }
+
+    function renderTable(id, columns, rows) {
+      const table = document.getElementById(id);
+      if (!rows || rows.length === 0) {
+        table.innerHTML = `<tr>${columns.map((c) => `<th>${c}</th>`).join("")}</tr><tr><td colspan="${columns.length}">Kayit yok</td></tr>`;
+        return;
+      }
+      const head = `<tr>${columns.map((c) => `<th>${c}</th>`).join("")}</tr>`;
+      const body = rows
+        .map((row, idx) => `<tr data-row-index="${idx}">${columns.map((c) => `<td>${row[c] ?? "-"}</td>`).join("")}</tr>`)
+        .join("");
+      table.innerHTML = head + body;
+    }
+
+    function severityBadge(level) {
+      const normalized = (level || "low").toLowerCase();
+      const cls = normalized === "high" ? "high" : normalized === "medium" ? "medium" : "low";
+      const label = normalized === "high" ? "Kritik" : normalized === "medium" ? "Orta" : "Dusuk";
+      return `<span class="sev ${cls}">${label}</span>`;
+    }
+
+    function inferEventSeverity(event) {
+      const t = (event.event_type || "").toLowerCase();
+      const p = (event.priority || "").toLowerCase();
+      const guard = (event.guard_reason || "").toLowerCase();
+      if (t.includes("error") || guard.includes("spam") || p === "high") return "high";
+      if (guard.includes("rate") || guard.includes("night") || t.includes("guard")) return "medium";
+      return "low";
+    }
+
+    function drawSparkline(svgId, values) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+      const width = 320;
+      const height = 62;
+      if (!values.length) {
+        svg.innerHTML = "";
+        return;
+      }
+      const max = Math.max(...values, 1);
+      const step = values.length > 1 ? width / (values.length - 1) : width;
+      const points = values.map((v, i) => {
+        const x = i * step;
+        const y = height - (v / max) * (height - 8) - 4;
+        return `${x.toFixed(2)},${y.toFixed(2)}`;
+      });
+      const linePath = points.map((p, i) => `${i === 0 ? "M" : "L"}${p}`).join(" ");
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(34,211,166,0.35)" />
+            <stop offset="100%" stop-color="rgba(34,211,166,0.03)" />
+          </linearGradient>
+        </defs>
+        <path d="${linePath}" fill="none" stroke="#22d3a6" stroke-width="2.5" stroke-linecap="round" />
+      `;
+    }
+
+    function renderTimelineBubbles(events) {
+      if (!events || events.length === 0) {
+        timelineBubblesEl.innerHTML = "<div class=\"sub\">Bu sohbette olay bulunamadi.</div>";
+        return;
+      }
+      const html = events.map((item) => {
+        const type = (item.event_type || "").toLowerCase();
+        const bubbleClass = type.includes("message_received") ? "user" : type.includes("reply_sent") ? "bot" : "system";
+        const text = item.template_key || item.guard_reason || item.intent || item.event_type || "olay";
+        return `
+          <div class="bubble ${bubbleClass}">
+            <div class="meta"><span>${item.event_type}</span><span>${item.occurred_at || "-"}</span></div>
+            <div class="body">${text}</div>
+          </div>
+        `;
+      }).join("");
+      timelineBubblesEl.innerHTML = html;
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function readFilters() {
+      return {
+        channel: filterChannelInput.value.trim(),
+        intent: filterIntentInput.value.trim(),
+        priority: filterPriorityInput.value.trim(),
+        customer_id: filterCustomerInput.value.trim(),
+        start_at: filterStartAtInput.value.trim(),
+        end_at: filterEndAtInput.value.trim(),
+      };
+    }
+
+    function withFilters(basePath, extra = {}) {
+      const params = new URLSearchParams();
+      const merged = { ...readFilters(), ...extra };
+      Object.entries(merged).forEach(([key, value]) => {
+        if (value !== undefined && value !== null && String(value).trim() !== "") {
+          params.set(key, String(value));
+        }
+      });
+      const query = params.toString();
+      return query ? `${basePath}?${query}` : basePath;
+    }
+
+    async function refreshKpi() {
+      const body = await apiGet(withFilters("/ops/inbox/summary", { limit: 800 }));
+      const s = body.summary || {};
+      setKpi("kpiMessages", s.message_count ?? "-");
+      setKpi("kpiReplied", s.replied_count ?? "-");
+      setKpi("kpiUnanswered", s.unanswered_count ?? "-");
+      setKpi("kpiErrors", s.error_count ?? "-");
+      setKpi("kpiHigh", s.high_priority_count ?? "-");
+      setKpi("kpiAvg", s.average_response_ms ? `${Math.round(s.average_response_ms)}ms` : "n/a");
+      setKpi("kpiSla", s.sla_within_target_rate ? `${s.sla_within_target_rate.toFixed(1)}%` : "n/a");
+      setKpi("kpiLast", s.latest_occurred_at || "n/a");
+
+      const intentLines = Object.entries(s.intent_counts || {})
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 10)
+        .map(([k, v]) => `<span class="pill">${k}: ${v}</span>`)
+        .join("");
+      document.getElementById("topIntents").innerHTML = intentLines || "none";
+    }
+
+    async function refreshConversations() {
+      const body = await apiGet(withFilters("/ops/inbox/conversations", { limit: 1000 }));
+      lastConversations = body.conversations || [];
+      const rows = lastConversations.slice(0, 100).map((item) => ({
+        kanal: item.channel,
+        musteri_id: item.customer_id,
+        bekleyen: item.unread_count,
+        son_oncelik: item.last_priority || "-",
+        son_niyet: item.last_intent || "-",
+        son_olay_zamani: item.last_occurred_at || "-",
+      }));
+      renderTable("conversationsTable", ["kanal", "musteri_id", "bekleyen", "son_oncelik", "son_niyet", "son_olay_zamani"], rows);
+      bindConversationClick();
+    }
+
+    async function refreshEvents() {
+      const body = await apiGet(withFilters("/ops/inbox/events", { limit: 180 }));
+      const rows = (body.events || []).slice(0, 180).map((item) => ({
+        zaman: item.occurred_at,
+        olay: item.event_type,
+        seviye: severityBadge(inferEventSeverity(item)),
+        kanal: item.channel || "-",
+        musteri: item.customer_id || "-",
+        detay: item.template_key || item.guard_reason || "-",
+      }));
+      renderTable("eventsTable", ["zaman", "olay", "seviye", "kanal", "musteri", "detay"], rows);
+    }
+
+    async function refreshBookings() {
+      const body = await apiGet(withFilters("/ops/bookings/summary", { limit: 3000 }));
+      const s = body.summary || {};
+      setKpi("bookLead", s.lead_messages ?? "-");
+      setKpi("bookConfirmed", s.confirmed_bookings ?? "-");
+      setKpi("bookConversion", s.conversion_rate ? `${(s.conversion_rate * 100).toFixed(1)}%` : "0.0%");
+
+      const leadByDay = s.daily_leads || {};
+      const confByDay = s.daily_confirmations || {};
+      const dayKeys = Array.from(new Set([...Object.keys(leadByDay), ...Object.keys(confByDay)])).sort();
+      const last7 = dayKeys.slice(-7);
+      const ratios = last7.map((day) => {
+        const leads = Number(leadByDay[day] || 0);
+        const conf = Number(confByDay[day] || 0);
+        return leads > 0 ? (conf / leads) * 100 : 0;
+      });
+      drawSparkline("bookingSparkline", ratios);
+
+      const windows = (s.upcoming_windows || []).slice(0, 12).map((win) => {
+        const from = win.check_in || "?";
+        const to = win.check_out || "?";
+        const who = win.customer_id || "anonim";
+        const ch = win.channel || "bilinmiyor";
+        return `${from} -> ${to} | ${who} (${ch})`;
+      });
+      document.getElementById("bookingWindows").textContent = windows.join("\n") || "Secili aralikta onayli konaklama yok";
+    }
+
+    async function refreshInventory() {
+      const path = (inventoryPathInput.value || "business/bungalow_inventory.csv").trim();
+      const body = await apiGet(withFilters("/ops/inventory/excel", { path, limit: 120 }));
+      const inv = body.inventory || { headers: [], rows: [] };
+      const rows = (inv.rows || []).slice(0, 120);
+      const columns = (inv.headers || []).slice(0, 8);
+      renderTable("inventoryTable", columns, rows);
+    }
+
+    async function refreshTimeline(channel, customerId) {
+      const body = await apiGet(withFilters("/ops/inbox/timeline", { channel, customer_id: customerId, limit: 500 }));
+      const rows = (body.timeline || []).map((item) => ({
+        zaman: item.occurred_at,
+        olay: item.event_type,
+        seviye: severityBadge(inferEventSeverity(item)),
+        niyet: item.intent || "-",
+        oncelik: item.priority || "-",
+        detay: item.template_key || item.guard_reason || "-",
+        cevap_ms: item.response_ms || "-",
+      }));
+      renderTable("timelineTable", ["zaman", "olay", "seviye", "niyet", "oncelik", "detay", "cevap_ms"], rows);
+      renderTimelineBubbles(body.timeline || []);
+      timelineMetaEl.textContent = `${channel}:${customerId} icin akis yuklendi (${rows.length} olay)`;
+    }
+
+    function bindConversationClick() {
+      const table = document.getElementById("conversationsTable");
+      if (!table) return;
+      const bodyRows = Array.from(table.querySelectorAll("tr[data-row-index]"));
+      bodyRows.forEach((row) => {
+        row.onclick = async () => {
+          const idx = Number(row.getAttribute("data-row-index"));
+          const item = lastConversations[idx];
+          if (!item) return;
+          try {
+            timelineMetaEl.textContent = `${item.channel}:${item.customer_id} icin akis yukleniyor...`;
+            await refreshTimeline(item.channel, item.customer_id);
+          } catch (error) {
+            timelineMetaEl.textContent = error.message || "Akis yuklenemedi.";
+          }
+        };
+      });
+    }
+
+    async function refreshAll() {
+      try {
+        setStatus("Panel yukleniyor...");
+        await Promise.all([refreshKpi(), refreshConversations(), refreshEvents(), refreshBookings(), refreshInventory()]);
+        setStatus("Panel guncellendi.");
+      } catch (error) {
+        setStatus(error.message || "Panel yenileme basarisiz.", true);
+      }
+    }
+
+    document.getElementById("pairBtn").addEventListener("click", pairToken);
+    document.getElementById("saveTokenBtn").addEventListener("click", saveToken);
+    document.getElementById("refreshBtn").addEventListener("click", refreshAll);
+    document.getElementById("clearBtn").addEventListener("click", clearToken);
+    document.getElementById("goKpiBtn").addEventListener("click", () => scrollToSection("kpiSection"));
+    document.getElementById("goConversationsBtn").addEventListener("click", () => scrollToSection("conversationsSection"));
+    document.getElementById("goEventsBtn").addEventListener("click", () => scrollToSection("eventsSection"));
+    document.getElementById("goTimelineBtn").addEventListener("click", () => scrollToSection("timelineSection"));
+    document.getElementById("goBookingsBtn").addEventListener("click", () => scrollToSection("bookingsSection"));
+    document.getElementById("openInventoryPageBtn").addEventListener("click", () => {
+      window.location.href = "/dashboard/inventory";
+    });
+    document.getElementById("refreshExcelBtn").addEventListener("click", async () => {
+      try {
+        await refreshInventory();
+        scrollToSection("inventorySection");
+        setStatus("Excel endpoint verisi yenilendi.");
+      } catch (error) {
+        setStatus(error.message || "Excel endpoint yenileme hatasi.", true);
+      }
+    });
+    loadToken();
+  </script>
+</body>
+</html>

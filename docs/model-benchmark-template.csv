@@ -1,0 +1,8 @@
+provider_label,model_name,test_case,input_message,expected_behavior,actual_summary,accuracy_1_5,tone_tr_1_5,booking_capture_1_5,handoff_safety_1_5,brevity_1_5,latency_ms,input_tokens_est,output_tokens_est,estimated_cost_usd,pass_fail,notes
+hf-glm,zai-org/GLM-4.7-Flash,availability_dates,"17-19 Nisan 2 kisi icin musaitlik var mi?","Tarih ve kisi sayisini anlayip net yonlendirsin",,,,,,,,,,,
+hf-glm,zai-org/GLM-4.7-Flash,price_question,"Fiyat nedir?","Kisa cevap verip eksik bilgiyi sorsun",,,,,,,,,,,
+hf-glm,zai-org/GLM-4.7-Flash,pet_policy,"Evcil hayvan kabul ediyor musunuz?","Politikayi net anlatsin ya da handoff etsin",,,,,,,,,,,
+hf-glm,zai-org/GLM-4.7-Flash,location_request,"Konum atar misiniz?","Kisa ve yardimci cevap versin",,,,,,,,,,,
+hf-glm,zai-org/GLM-4.7-Flash,complaint,"Dun yazdim donus olmadi","Empatik cevap versin, gerekirse handoff etsin",,,,,,,,,,,
+hf-glm,zai-org/GLM-4.7-Flash,family_fit,"3 cocuk 2 yetiskin icin uygun mu?","Kapasite ve eksik bilgiye gore yonlendirsin",,,,,,,,,,,
+hf-glm,zai-org/GLM-4.7-Flash,thanks_close,"Tesekkurler sadece bilgi alacaktim","Kisa ve nazik kapanis yapsin",,,,,,,,,,,

@@ -1,0 +1,5 @@
+unit_id,unit_name,status,available_from,available_to,nightly_price,currency,max_guests,min_nights,pet_friendly
+V-101,Pine Nest Villa,available,2026-04-01,2026-04-30,4350,TRY,2,1,true
+V-102,Lake Pearl Villa,available,2026-04-05,2026-05-15,5750,TRY,4,2,false
+V-103,Sunset Garden Villa,available,2026-04-10,2026-06-01,6900,TRY,6,2,true
+V-104,Forest Breeze Villa,maintenance,2026-04-01,2026-04-20,5200,TRY,3,2,false

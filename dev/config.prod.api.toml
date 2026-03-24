@@ -1,0 +1,46 @@
+workspace_dir = "/zeroclaw-data/workspace"
+config_path = "/zeroclaw-data/.zeroclaw/config.toml"
+
+api_key = "your-api-key"
+default_provider = "custom"
+api_url = "https://router.huggingface.co/v1"
+default_model = "zai-org/GLM-4.7-Flash"
+default_temperature = 0.4
+
+[memory]
+backend = "sqlite"
+auto_save = true
+response_cache_enabled = true
+response_cache_ttl_minutes = 180
+response_cache_max_entries = 10000
+
+[gateway]
+host = "[::]"
+port = 3000
+allow_public_bind = true
+require_pairing = true
+
+[channels_config.whatsapp]
+access_token = "EAABx-change-me"
+phone_number_id = "123456789012345"
+verify_token = "change-me"
+allowed_numbers = ["*"]
+
+[channels_config.instagram]
+access_token = "EAABx-change-me"
+account_id = "17841400000000000"
+verify_token = "change-me"
+allowed_users = ["*"]
+
+[webhook]
+secret = "change-me"
+
+[[model_routes]]
+hint = "fast"
+provider = "custom"
+model = "zai-org/GLM-4.7-Flash"
+
+[[model_routes]]
+hint = "reasoning"
+provider = "custom"
+model = "zai-org/GLM-4.7-Flash"
